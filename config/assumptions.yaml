@@ -1,0 +1,96 @@
+# Assumptions — every number the model uses lives here, not in code.
+# Labels: REAL = measured from a downloaded dataset, MODELED = generated
+# by this project, ASSUMED = a judgement call, stated openly.
+# Change a value here and re-run `python run_weekly.py` to see the effect.
+
+seed: 42
+top_n_clients: 30
+
+channels: [Google, Meta, TikTok, YouTube, Amazon Ads]
+
+# Channel base shares (MODELED). Informed by the REAL Kaggle Sample Media
+# Spend Data: Google impressions 75.2% of Google+Facebook+Affiliate
+# impressions, Facebook 22.8%, Affiliate 1.9% (3,051 rows, Jan 2018-Feb 2020).
+# Impressions are not spend, so the split is dampened toward the other
+# channels instead of copying 75% to Google. Per-client Dirichlet noise
+# (alpha 60) adds realistic variation; the agency total is planted at
+# about 55-60% in Google (see README, planted finding 2).
+channel_base_shares:
+  Google: 0.57
+  Meta: 0.18
+  TikTok: 0.10
+  YouTube: 0.09
+  Amazon Ads: 0.06
+channel_noise_alpha: 60.0
+
+# Take rate = agency revenue / media spend managed (ASSUMED, by channel).
+take_rates:
+  Google: 0.12
+  Meta: 0.15
+  TikTok: 0.14
+  YouTube: 0.13
+  Amazon Ads: 0.10
+
+# Channel ROI = attributed return / spend (MODELED — label it modeled
+# everywhere it appears). Based on the REAL influencer campaign file
+# (median ROI 164.9 in that file is a campaign ROI, not a channel ROI,
+# so these are modelled ranges, not measured channel ROIs).
+channel_roi:
+  Google: 3.2
+  Meta: 2.6
+  TikTok: 2.1
+  YouTube: 2.4
+  Amazon Ads: 3.8
+
+# Creator layer (MODELED, price basis REAL).
+# Real price basis: Kaggle influencer file, 20 influencers —
+# Nano $300, Micro $1,000, Macro $8,000, Mega $40,000 per post.
+# Those are the file's flat per-tier prices. Creator price rises 4% a
+# month (planted finding 3) and the creator share of spend rises
+# from 0.15 to 0.24 over the 13 months, so average price per creator
+# rises over the last 3 months.
+creator_share_start: 0.15
+creator_share_end: 0.24
+creator_count: 80
+creator_tiers:
+  Nano: {count: 30, price_per_post: 300, posts_per_month: 1}
+  Micro: {count: 28, price_per_post: 1000, posts_per_month: 2}
+  Macro: {count: 16, price_per_post: 8000, posts_per_month: 2}
+  Mega: {count: 6, price_per_post: 40000, posts_per_month: 1}
+creator_price_growth_monthly: 0.04
+# Pareto (Zipf) exponent for allocating creator budget. Tuned so the
+# top 10 creators take about 40% of creator spend (planted finding 3).
+# Measured: exponent 1.05 gave 61.9%, 0.80 gave 47.0%, 0.70 gives 41.1%.
+creator_zipf_exponent: 0.70
+# Platform mix for creators (REAL, from the Kaggle influencer ROI file,
+# 150,000 campaigns: Instagram 39.9%, YouTube 30.1%, TikTok 20.0%,
+# Twitter 10.0% — Twitter is not one of our 5 channels, so its share
+# is split across Instagram/TikTok/YouTube here).
+creator_platforms: [Instagram, TikTok, YouTube]
+
+# Retention definitions (brief section 7).
+churn_zero_months: 3
+gross_margin_pct: 0.35
+
+# Alert thresholds (brief section 10).
+alerts:
+  channel_client_pct: 0.50
+  channel_total_pct: 0.45
+  logo_retention_month6_floor: 0.70
+  nrr_mask_logo_threshold: 0.80
+  nrr_mask_logo_month6_threshold: 0.90
+  top10_creator_pct: 0.40
+  avg_price_rise_3m_pct: 0.10
+  client_spend_drop_pct: 0.20
+
+# Sensitivity (brief section 16): re-run the agency revenue with the
+# take rate 20% lower and check the concentration finding still holds.
+sensitivity_take_rate_cut: 0.20
+
+# Departments and leaders (MODELED assignment — the real data has no
+# department field; clients are assigned deterministically by revenue rank).
+departments:
+  Marketplace: Anita Desai
+  Creative: Marcus Bell
+  Media: Sofia Reyes
+  Data: James Okafor

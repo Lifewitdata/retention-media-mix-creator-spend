@@ -1,0 +1,26 @@
+rule,severity,detail
+channel_concentration_total,high,Google is 57.1% of total spend (threshold 45%)
+channel_concentration_client,high,Client 14088: Google is 61.5% of its spend (threshold 50%)
+logo_retention_month6_floor,high,"Cohort 2011-01: logo retention at month 6 is 50.0% (floor 70%, 2 of 4 logos)"
+expansion_masking_churn,high,Cohort 2010-12: NRR at month 6 is 130.5% but logo retention is only 87.0% — expansion is hiding logo losses
+expansion_masking_churn_final,medium,Cohort 2010-12: NRR peaked at 207.9% while logo retention at the last month is 78.3%
+creator_concentration_top10,high,Top 10 creators take 41.1% of creator spend (threshold 40%)
+creator_price_rising,medium,"Average price per creator up 35.7% over the last 3 months vs the prior 3 (£550 to £746, threshold 10%)"
+client_spend_drop,medium,"Client 12415: spend in the last month (£6,355) is down 53.8% vs its trailing 3-month average (£13,765)"
+client_spend_drop,medium,"Client 12748: spend in the last month (£1,070) is down 83.2% vs its trailing 3-month average (£6,360)"
+client_spend_drop,medium,"Client 12931: spend in the last month (£7,616) is down 26.3% vs its trailing 3-month average (£10,339)"
+client_spend_drop,medium,"Client 13694: spend in the last month (£3,131) is down 41.3% vs its trailing 3-month average (£5,332)"
+client_spend_drop,medium,"Client 13798: spend in the last month (£1,837) is down 24.0% vs its trailing 3-month average (£2,417)"
+client_spend_drop,medium,"Client 14096: spend in the last month (£8,936) is down 52.3% vs its trailing 3-month average (£18,736)"
+client_spend_drop,medium,"Client 14156: spend in the last month (£6,753) is down 33.6% vs its trailing 3-month average (£10,166)"
+client_spend_drop,medium,"Client 14298: spend in the last month (£638) is down 87.5% vs its trailing 3-month average (£5,099)"
+client_spend_drop,medium,"Client 14646: spend in the last month (£11,728) is down 61.8% vs its trailing 3-month average (£30,707)"
+client_spend_drop,medium,"Client 14911: spend in the last month (£6,979) is down 66.5% vs its trailing 3-month average (£20,803)"
+client_spend_drop,medium,"Client 15311: spend in the last month (£1,176) is down 75.6% vs its trailing 3-month average (£4,820)"
+client_spend_drop,medium,"Client 16013: spend in the last month (£2,644) is down 38.5% vs its trailing 3-month average (£4,300)"
+client_spend_drop,medium,"Client 16029: spend in the last month (£632) is down 95.1% vs its trailing 3-month average (£12,826)"
+client_spend_drop,medium,"Client 16684: spend in the last month (£5,402) is down 55.2% vs its trailing 3-month average (£12,059)"
+client_spend_drop,medium,"Client 17404: spend in the last month (£238) is down 93.3% vs its trailing 3-month average (£3,555)"
+client_spend_drop,medium,"Client 17450: spend in the last month (£1,562) is down 95.6% vs its trailing 3-month average (£35,739)"
+client_spend_drop,medium,"Client 17841: spend in the last month (£2,556) is down 52.3% vs its trailing 3-month average (£5,357)"
+client_spend_drop,medium,"Client 18102: spend in the last month (£11,486) is down 70.7% vs its trailing 3-month average (£39,212)"

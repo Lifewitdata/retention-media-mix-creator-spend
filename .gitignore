@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/Online_Retail_II.xlsx
+warehouse.duckdb
