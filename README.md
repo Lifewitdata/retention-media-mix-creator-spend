@@ -176,11 +176,4 @@ from real agency revenue; extend the history past 13 months so every
 cohort has a month-12 reading; and re-run the same reconciliation
 tests — the pipeline is built so the same checks apply unchanged.
 
-## Resume bullet (numbers from this project's own output)
 
-*Built a retention, media mix and creator spend reporting system
-(Python, SQL, DuckDB, Streamlit) tracking NRR, logo retention, LTV,
-take rate and channel ROI; surfaced 57.1% channel concentration and a
-divergence between NRR (130.5%) and logo retention (87.0%) in the
-largest cohort; automated a weekly Claude-generated CEO summary with
-every figure verified.*
